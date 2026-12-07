@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Date-Time Validator</title>
+  <meta name="description" content="Validate dates and times with a parser built using Flex, Bison and C.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Date-Time Validator</h1>
+      <p class="tagline">Check a date or a time instantly. Every answer comes from a real
+        compiler front end built with Flex, Bison and C.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-label="Validator">
+      <div class="tabs" role="tablist" aria-label="Choose what to validate">
+        <button type="button" role="tab" id="tab-date" class="tab"
+                aria-controls="panel-date" aria-selected="true">Date Validation</button>
+        <button type="button" role="tab" id="tab-time" class="tab"
+                aria-controls="panel-time" aria-selected="false" tabindex="-1">Time Validation</button>
+      </div>
+
+      <!-- ===================== DATE ===================== -->
+      <div role="tabpanel" id="panel-date" class="panel" aria-labelledby="tab-date">
+        <form class="validator-form" data-kind="date" novalidate>
+          <label for="date-input">Enter a date</label>
+          <input id="date-input" name="value" type="text" class="field" maxlength="64"
+                 autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="DD-MM-YYYY" aria-describedby="date-hint">
+          <p class="hint" id="date-hint">Use day-month-year, for example <code>29-02-2024</code>.
+            A slash also works: <code>29/02/2024</code>.</p>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Validate</button>
+            <button type="button" class="btn btn-secondary" data-action="clear">Clear</button>
+          </div>
+
+          <div class="examples">
+            <span class="examples-label">Try an example:</span>
+            <button type="button" class="chip" data-value="29-02-2024">29-02-2024</button>
+            <button type="button" class="chip" data-value="29-02-2025">29-02-2025</button>
+            <button type="button" class="chip" data-value="31-04-2025">31-04-2025</button>
+            <button type="button" class="chip" data-value="12-13-2025">12-13-2025</button>
+            <button type="button" class="chip" data-value="12-05/2025">12-05/2025</button>
+          </div>
+        </form>
+        <div class="result" id="result-date" aria-live="polite"></div>
+      </div>
+
+      <!-- ===================== TIME ===================== -->
+      <div role="tabpanel" id="panel-time" class="panel" aria-labelledby="tab-time" hidden>
+        <form class="validator-form" data-kind="time" novalidate>
+          <label for="time-input">Enter a time</label>
+          <input id="time-input" name="value" type="text" class="field" maxlength="64"
+                 autocomplete="off" autocapitalize="characters" spellcheck="false"
+                 placeholder="10:30 PM or 23:45" aria-describedby="time-hint">
+          <p class="hint" id="time-hint">12-hour time needs AM or PM, for example <code>10:30 PM</code>.
+            24-hour time has none, for example <code>23:45</code>. Seconds are optional
+            (<code>08:05:59</code>).</p>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Validate</button>
+            <button type="button" class="btn btn-secondary" data-action="clear">Clear</button>
+          </div>
+
+          <div class="examples">
+            <span class="examples-label">Try an example:</span>
+            <button type="button" class="chip" data-value="10:30 PM">10:30 PM</button>
+            <button type="button" class="chip" data-value="23:45">23:45</button>
+            <button type="button" class="chip" data-value="13:30 PM">13:30 PM</button>
+            <button type="button" class="chip" data-value="25:70">25:70</button>
+            <button type="button" class="chip" data-value="10:">10:</button>
+          </div>
+        </form>
+        <div class="result" id="result-time" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How your input is checked</h2>
+      <ol class="how-steps">
+        <li>
+          <h3>1. Lexical analysis <span class="tool">Flex</span></h3>
+          <p>The text is split into tokens: numbers, separators such as <code>-</code>
+            and <code>:</code>, and AM or PM. Unknown characters are rejected here.</p>
+        </li>
+        <li>
+          <h3>2. Syntax analysis <span class="tool">Bison</span></h3>
+          <p>The tokens must follow the grammar, for example number, dash, number,
+            dash, number for a date.</p>
+        </li>
+        <li>
+          <h3>3. Semantic analysis <span class="tool">C</span></h3>
+          <p>C code applies the calendar rules: month range, days in each month,
+            leap years, and valid hours and minutes.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Compiler Design course project &middot; Flex, Bison, C and Flask</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

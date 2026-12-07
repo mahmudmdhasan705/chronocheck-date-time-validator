@@ -1,0 +1,129 @@
+Reading expressions from file: tests/test_cases.txt
+
+Line 10: DATE 29-02-2024
+  DATE  29-02-2024  ->  VALID
+        Leap year   : YES (2024 is divisible by 4 but not by 100)
+        Month       : February has 29 days in 2024
+        Day of week : Thursday
+        Day of year : 60 of 366
+
+Line 13: DATE 15/08/2025
+  DATE  15/08/2025  ->  VALID
+        Leap year   : NO (2025 is not divisible by 4)
+        Month       : August has 31 days in 2025
+        Day of week : Friday
+        Day of year : 227 of 365
+
+Line 16: TIME 10:30 PM
+  TIME  10:30 PM (12-hour format)  ->  VALID
+        24-hour equivalent : 22:30
+
+Line 19: TIME 23:45
+  TIME  23:45 (24-hour format)  ->  VALID
+        12-hour equivalent : 11:45 PM
+
+Line 22: TIME 08:05:59
+  TIME  08:05:59 (24-hour format)  ->  VALID
+        12-hour equivalent : 08:05:59 AM
+
+Line 25: DATE 31-12-2025 TIME 23:45
+  DATE  31-12-2025  ->  VALID
+        Leap year   : NO (2025 is not divisible by 4)
+        Month       : December has 31 days in 2025
+        Day of week : Wednesday
+        Day of year : 365 of 365
+  TIME  23:45 (24-hour format)  ->  VALID
+        12-hour equivalent : 11:45 PM
+  DATE-TIME  ->  VALID
+
+Line 28: TIME 12:00 AM DATE 01-01-2000
+  TIME  12:00 AM (12-hour format)  ->  VALID
+        24-hour equivalent : 00:00
+  DATE  01-01-2000  ->  VALID
+        Leap year   : YES (2000 is divisible by 400)
+        Month       : January has 31 days in 2000
+        Day of week : Saturday
+        Day of year : 1 of 366
+  TIME-DATE  ->  VALID
+
+Line 31: DATE 29-02-2000
+  DATE  29-02-2000  ->  VALID
+        Leap year   : YES (2000 is divisible by 400)
+        Month       : February has 29 days in 2000
+        Day of week : Tuesday
+        Day of year : 60 of 366
+
+Line 36: DATE 29-02-2025
+  DATE  29-02-2025  ->  INVALID
+        Error: day 29 is invalid for February 2025 (February 2025 has only 28 days because 2025 is not a leap year)
+
+Line 39: DATE 31-04-2025
+  DATE  31-04-2025  ->  INVALID
+        Error: day 31 is invalid for April (April has only 30 days)
+
+Line 42: DATE 12-13-2025
+  DATE  12-13-2025  ->  INVALID
+        Error: month 13 is invalid (must be between 1 and 12)
+
+Line 45: DATE 31-02-2025
+  DATE  31-02-2025  ->  INVALID
+        Error: day 31 is invalid for February 2025 (February 2025 has only 28 days because 2025 is not a leap year)
+
+Line 48: TIME 13:30 PM
+  TIME  13:30 PM (12-hour format)  ->  INVALID
+        Error: hour 13 is invalid for 12-hour format (must be 1 to 12)
+
+Line 51: TIME 25:70
+  TIME  25:70 (24-hour format)  ->  INVALID
+        Error: hour 25 is invalid for 24-hour format (must be 0 to 23)
+        Error: minute 70 is invalid (must be 0 to 59)
+
+Line 54: DATE 30-02-2024 TIME 10:30 AM
+  DATE  30-02-2024  ->  INVALID
+        Error: day 30 is invalid for February 2024 (February 2024 has only 29 days because 2024 is a leap year)
+  TIME  10:30 AM (12-hour format)  ->  VALID
+        24-hour equivalent : 10:30
+  DATE-TIME  ->  INVALID
+
+Line 57: DATE 29-02-1900
+  DATE  29-02-1900  ->  INVALID
+        Error: day 29 is invalid for February 1900 (February 1900 has only 28 days because 1900 is not a leap year)
+
+Line 60: TIME 09:75 AM
+  TIME  09:75 AM (12-hour format)  ->  INVALID
+        Error: minute 75 is invalid (must be 0 to 59)
+
+Line 65: DATE 12-05/2025
+  SYNTAX ERROR (column 11): syntax error, unexpected slash (/), expecting dash (-)
+  Result: INVALID (syntax error)
+
+Line 68: DATE 12-05
+  SYNTAX ERROR (column 11): syntax error, unexpected end of line, expecting dash (-)
+  Result: INVALID (syntax error)
+
+Line 71: DATE 12@05@2025
+  LEXICAL ERROR (column 8): unknown character '@'
+  LEXICAL ERROR (column 11): unknown character '@'
+  Result: INVALID (syntax error)
+
+Line 74: TIME 10:
+  SYNTAX ERROR (column 9): syntax error, unexpected end of line, expecting number
+  Result: INVALID (syntax error)
+
+Line 77: 29-02-2024
+  SYNTAX ERROR (column 1): syntax error, unexpected number, expecting end of input or DATE or TIME or end of line
+  Result: INVALID (syntax error)
+
+Line 80: DATE 12-05-25
+  DATE  12-05-25  ->  INVALID
+        Error: wrong format. Use DD-MM-YYYY or DD/MM/YYYY (day and month: 1-2 digits, year: exactly 4 digits; found 2, 2 and 2 digits)
+
+Line 83: TIME 00:30 AM
+  TIME  00:30 AM (12-hour format)  ->  INVALID
+        Error: hour 0 is invalid for 12-hour format (must be 1 to 12)
+
+==================== SUMMARY ====================
+  Expressions checked : 24
+  Valid               : 8
+  Invalid             : 16
+=================================================
